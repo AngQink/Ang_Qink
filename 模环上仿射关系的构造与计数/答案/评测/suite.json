@@ -1,5 +1,0 @@
-{
-  "entrypoint": "circuit.py",
-  "public_runner": "unittest",
-  "public_cases": 14
-}
