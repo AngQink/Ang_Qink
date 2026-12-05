@@ -9,6 +9,71 @@
 
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 
+## 公开小题 / Public subproblems
+
+这道题有 6 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 6 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 设置流量后执行其余四类查询 / Patch a flow network and query the other modules
+
+处理以下 17 条命令并按原顺序给出恰好 17 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `cost`, `count`, `fixed`, `fixed_rotations`, `flow`, `infinite`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `ways`, `witness`, `words` 等字段。
+
+Process the 17 commands below and return exactly 17 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `cost`, `count`, `fixed`, `fixed_rotations`, `flow`, `infinite`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `ways`, `witness`, `words` as applicable.
+
+`tide_init` → `tide_save` → `tide_patch` → `tide_solve` → `ink_init` → `dyadic_init` → `dyadic_constant` → `euler_init` → `euler_cycle` → `dyadic_solve` → `mirror_init` → `euler_count` → `mirror_weight` → `ink_save` → `mirror_orbit` → `ink_parse` → `ink_parse`
+
+[输入 / Input](workspace/samples/sample_00.ndjson)
+
+### 2. 区别不同模块里的同号快照 / Keep identical snapshot IDs separate
+
+处理以下 15 条命令并按原顺序给出恰好 15 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `cost`, `count`, `fixed`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` 等字段。
+
+Process the 15 commands below and return exactly 15 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `cost`, `count`, `fixed`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` as applicable.
+
+`mirror_init` → `dyadic_init` → `euler_init` → `mirror_edge` → `tide_init` → `tide_save` → `dyadic_constant` → `dyadic_save` → `mirror_save` → `tide_save` → `dyadic_solve` → `tide_solve` → `euler_save` → `euler_count` → `mirror_orbit`
+
+[输入 / Input](workspace/samples/sample_01.ndjson)
+
+### 3. 锁边不可行与其他协议成功共存 / Separate an infeasible pinned flow from other successes
+
+处理以下 22 条命令并按原顺序给出恰好 22 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `count`, `fixed_rotations`, `infinite`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ways`, `witness`, `words` 等字段。
+
+Process the 22 commands below and return exactly 22 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `count`, `fixed_rotations`, `infinite`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ways`, `witness`, `words` as applicable.
+
+`ink_init` → `tide_init` → `tide_save` → `tide_load` → `dyadic_init` → `dyadic_linear` → `mirror_init` → `dyadic_quad` → `euler_init` → `ink_save` → `tide_patch` → `dyadic_solve` → `mirror_save` → `ink_enable` → `euler_save` → `tide_solve` → `mirror_edge` → `ink_weight` → `euler_save` → `ink_parse` → `euler_save` → `euler_count`
+
+[输入 / Input](workspace/samples/sample_02.ndjson)
+
+### 4. 空平衡网络的零成本 / Recognize a feasible zero-cost flow
+
+处理以下 12 条命令并按原顺序给出恰好 12 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `count`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` 等字段。
+
+Process the 12 commands below and return exactly 12 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `count`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` as applicable.
+
+`dyadic_init` → `dyadic_linear` → `dyadic_save` → `euler_init` → `ink_init` → `euler_cycle` → `euler_save` → `dyadic_solve` → `euler_count` → `tide_init` → `ink_save` → `tide_solve`
+
+[输入 / Input](workspace/samples/sample_03.ndjson)
+
+### 5. 连续修改流网络后重新求解 / Reoptimize after consecutive flow patches
+
+处理以下 17 条命令并按原顺序给出恰好 17 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `count`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` 等字段。
+
+Process the 17 commands below and return exactly 17 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `count`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` as applicable.
+
+`tide_init` → `mirror_init` → `dyadic_init` → `mirror_weight` → `dyadic_quad` → `tide_patch` → `tide_patch` → `tide_solve` → `ink_init` → `ink_enable` → `dyadic_solve` → `ink_weight` → `ink_parse` → `ink_parse` → `euler_init` → `euler_cycle` → `euler_count`
+
+[输入 / Input](workspace/samples/sample_04.ndjson)
+
+### 6. 负费用流与较大的同余解数 / Handle negative flow cost and a large solution count
+
+处理以下 17 条命令并按原顺序给出恰好 17 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `count`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` 等字段。
+
+Process the 17 commands below and return exactly 17 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `count`, `fixed_rotations`, `flow`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `ranges`, `witness`, `words` as applicable.
+
+`euler_init` → `tide_init` → `dyadic_init` → `tide_save` → `tide_solve` → `ink_init` → `dyadic_constant` → `ink_parse` → `dyadic_quad` → `dyadic_solve` → `mirror_init` → `mirror_edge` → `euler_save` → `euler_count` → `ink_parse` → `ink_parse` → `ink_weight`
+
+[输入 / Input](workspace/samples/sample_05.ndjson)
 
 [中文](#中文) · [English](#english)
 
