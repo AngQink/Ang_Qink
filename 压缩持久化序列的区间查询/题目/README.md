@@ -10,6 +10,53 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 7 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 7 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 共享版本仍可读取 / Preserve aliases through edits and deletion
+
+把 [1,2,3] 与自身拼接，对新序列的 [1,5) 写入局部等差式 8+3i，再删除原版本。对比编辑前后两个版本。
+
+Concatenate [1,2,3] with itself, replace [1,5) with the local progression 8+3i, and drop the original handle. Query both surviving versions.
+
+### 2. 空区间和版本号 / Handle empty edits and version IDs
+
+建立空序列，反转空区间，删除第一版，再切出空区间并查询。
+
+Create an empty sequence, reverse an empty slice, drop version 1 and slice and query an empty range again.
+
+### 3. 超长重复上的等差修改 / Edit a progression over a huge repeat
+
+将单值 7 重复 2⁵⁵ 次，按下标写入 1+2i，反转后查询首尾及编辑前的版本。
+
+Repeat 7 a total of 2⁵⁵ times, write 1+2i and query endpoints after reversal and before editing.
+
+### 4. 局部下标与反转 / Use local coordinates and preserve snapshots
+
+对 [2,5,7] 的 [1,3) 施加 2x+3+4i，再反转，并分别查询三个版本。
+
+Apply 2x+3+4i to [1,3) in [2,5,7], reverse it, then query all three versions.
+
+### 5. 重叠自拼接 / Splice overlapping slices from one version
+
+在 [1,2,3,4] 中把 [1,3) 替换为同一旧版的 [0,3)，同时检查旧版本。
+
+Replace [1,3) in [1,2,3,4] with [0,3) from the same old version and query both versions.
+
+### 6. 持续输入时立即回应 / Respond before EOF
+
+写入一条 new 命令后保持 stdin 打开，5 秒内读到 {"v":1,"n":1}，随后 EOF 正常退出。
+
+Keep stdin open after new and receive {"v":1,"n":1} within five seconds. Finish cleanly at EOF.
+
+### 7. 逐行重放序列样例 / Replay the sequence example
+
+按 workspace/samples/demo.ndjson 执行命令，每条结果与同目录预期输出一致。
+
+Process workspace/samples/demo.ndjson and match the paired expected output line by line.
 
 [中文](#中文) · [English](#english)
 
