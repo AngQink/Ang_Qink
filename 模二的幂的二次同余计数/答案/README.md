@@ -10,10 +10,6 @@
 2. 在二次幂环上用保持可逆的替换将二次部分拆为一元块和二元块。按 2-adic 层次评估各块的指数和，用单位根正交性从特征和中提取目标同余的精确计数。
 3. 见证按指定低位次序逐位固定。尝试 0 后复用计数器验证可行性，否则取 1。零多项式、域只含一个值和多重解都必须保留精确整数结果。
 
-### 验证
-
-[参考实现](reference/veil.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 16 项公开测试。 同一命令接着运行 128 项原正式评测（Windows）。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. Use invertible substitutions over the power-of-two ring to separate the quadratic part into one- and two-variable blocks. Evaluate their exponential sums by 2-adic level, then extract the exact target congruence count via orthogonality of roots of unity.
 3. Construct a witness by fixing bits in the prescribed order. Try 0 and reuse the counter to test feasibility, otherwise use 1. Keep exact integers for the zero polynomial, singleton domains, and repeated solutions.
 
-### Verification
-
-[Reference implementation](reference/veil.py). From this problem's directory, run `python 答案/评测/grade.py` to run 16 public tests. The same command then runs 128 original contest cases on Windows.
+[完整解答 / Solution](veil.py)
