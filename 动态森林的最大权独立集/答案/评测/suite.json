@@ -1,5 +1,0 @@
-{
-  "entrypoint": "forest.py",
-  "public_runner": "unittest",
-  "public_cases": 8
-}

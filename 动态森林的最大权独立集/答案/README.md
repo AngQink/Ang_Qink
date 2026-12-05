@@ -10,10 +10,6 @@
 2. 用链切树维护首选路径，将路径边界转移合并为矩阵，并单独记录虚子树贡献。`access` 改变首选边时，虚贡献与路径贡献都要更新。连边、删边、改权和换根都复用这套维护。
 3. 查询时临时屏蔽不符合选点约束的状态，再恢复原状态。多点查询要先判断同一连通分量还是两个分量，后者独立合并。按复杂度分析应计入首选路径变更及虚贡献维护两部分。
 
-### 验证
-
-[参考实现](reference/forest.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 8 项公开测试。 同一命令接着运行 78 项原正式评测（Windows）。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. Maintain preferred paths in a link-cut tree. Compose boundary transitions as matrices and track virtual-subtree contributions separately. When access changes a preferred edge, update both kinds of contributions. Reuse these operations for link, cut, weight changes, and rerooting.
 3. For a query, temporarily disable states that violate its vertex constraints, then restore the original state. For two vertices, first distinguish a shared component from separate components. In the latter case combine the independent results. Complexity depends on both preferred-path changes and maintenance of virtual contributions.
 
-### Verification
-
-[Reference implementation](reference/forest.py). From this problem's directory, run `python 答案/评测/grade.py` to run 8 public tests. The same command then runs 78 original contest cases on Windows.
+[完整解答 / Solution](forest.py)
