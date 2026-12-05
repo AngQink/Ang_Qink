@@ -9,6 +9,106 @@
 
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 
+## 公开小题 / Public subproblems
+
+这道题有 5 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 5 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 乘法优先于加法 / Multiplication before addition
+
+从标准输入读取下面的 LF 输入，严格匹配本例的 stdout、stderr 和退出码 0。
+
+Read the following LF input and match this case's stdout, stderr and exit code 0 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/01_c01_basic/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+1 + 2 * 3
+~~~
+
+</details>
+
+### 2. 变量赋值与后续求值 / Assignments and subsequent evaluation
+
+从标准输入读取下面的 LF 输入，严格匹配本例的 stdout、stderr 和退出码 0。
+
+Read the following LF input and match this case's stdout, stderr and exit code 0 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/02_c05_assign/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+x = 5
+y = x * 2 + 1
+x + y
+~~~
+
+</details>
+
+### 3. 浮点解析与字节级输出 / Match floating-point output byte for byte
+
+从标准输入读取下面的 LF 输入，严格匹配本例的 stdout、stderr 和退出码 0。
+
+Read the following LF input and match this case's stdout, stderr and exit code 0 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/03_c09_float_fmt/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+1e3
+2.5e-1
+1e-5
+0.1 + 0.2
+1.0/3
+.5
+1.
+2.0
+~~~
+
+</details>
+
+### 4. 非整数取模的诊断 / Diagnose modulo with a noninteger operand
+
+从标准输入读取下面的 LF 输入，严格匹配本例的 stdout、stderr 和退出码 2。
+
+Read the following LF input and match this case's stdout, stderr and exit code 2 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/04_c29_err_modulo/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+1 % 2.5
+~~~
+
+</details>
+
+### 5. 读取 CRLF 行尾 / Read CRLF input lines
+
+从标准输入读取下面的 CRLF 输入，严格匹配本例的 stdout、stderr 和退出码 0。
+
+Read the following CRLF input and match this case's stdout, stderr and exit code 0 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/05_c18_crlf/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+1 + 1
+2 + 2
+~~~
+
+</details>
 
 [原题规格 / Original specification](#spec-zh)
 
