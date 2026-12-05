@@ -10,6 +10,41 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 5 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 5 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 重启后读取空字符串 / Read an empty value after restart
+
+事务写入 Unicode 键「药」与空字符串并提交。第二个进程打开同一数据库后读这个键。
+
+Commit an empty string under the Unicode key 药 and read the key in a new process.
+
+### 2. 固定事务的读取快照 / Keep a transaction snapshot stable
+
+先开启事务 A，再由 B 写入并提交 k。让 A 读取 k。
+
+Start A, let B write and commit k, then read k from A.
+
+### 3. 记录空区间扫描 / Track phantoms in an empty scan
+
+A 扫描空区间 [m,n)，B 随后写入 moon 并提交。检查 A 的提交。
+
+Let A scan the empty range [m,n), then let B commit moon and try committing A.
+
+### 4. 保存点回滚与读依赖 / Keep read dependencies after rollback
+
+A 在保存点后读取不存在的 ghost，再回滚。B 删除 ghost 并提交后，检查 A 的提交。
+
+Have A read absent ghost after a savepoint and roll back. B deletes ghost and commits before A tries to commit.
+
+### 5. 截掉半写日志再提交 / Trim a torn tail before appending
+
+先提交 a=1，再在 WAL 尾部追加两个残缺字节。重启、提交 b=2 后再次重启验证数据与日志前缀。
+
+Commit a=1, append two incomplete WAL bytes, restart, commit b=2 and restart again. Check the value and WAL prefix.
 
 [中文](#中文) · [English](#english)
 

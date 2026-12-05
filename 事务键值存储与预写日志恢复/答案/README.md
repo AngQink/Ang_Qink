@@ -1,5 +1,41 @@
 # 事务键值存储与预写日志恢复 / Transactional Key-Value Storage and Write-Ahead Log Recovery
 
+## 小题解析 / Solutions by subproblem
+
+逐题解析与题面编号对应。完整可运行实现见本目录的 Python 文件。
+
+The numbered explanations follow the problem statement. The runnable solution is the Python file in this directory.
+
+### 1. 重启后读取空字符串 / Read an empty value after restart
+
+首次提交版本应为 1。WAL 中照常记录空字符串及键的 UTF-8 字节，重启时重放已提交记录，返回空字符串。缺失键才返回 null。
+
+The first commit is version 1. Record the empty string and the UTF-8 key in the WAL; replay the commit on restart and return the empty string. A missing key yields null.
+
+### 2. 固定事务的读取快照 / Keep a transaction snapshot stable
+
+A 按 begin 时的版本读取。B 的提交版本晚于 A 的快照，A 的查询仍返回 null。
+
+Use A's begin version for visibility. B commits after that version, so A still reads null.
+
+### 3. 记录空区间扫描 / Track phantoms in an empty scan
+
+空扫描也登记整个范围。moon 落在已读区间且在快照之后被提交，A 的 commit 返回 conflict。
+
+Register the scanned interval even if it returned nothing. The newer moon write intersects it, so A reports conflict.
+
+### 4. 保存点回滚与读依赖 / Keep read dependencies after rollback
+
+保存点恢复私有写入；已观察的读依赖不会被撤销。B 的删除留下新版本，触发 A 的 conflict。
+
+Restore staged writes from the savepoint and retain observed reads. B's deletion records a newer version, so A reports conflict.
+
+### 5. 截掉半写日志再提交 / Trim a torn tail before appending
+
+恢复时扫描到最后一个完整有效帧，保留原前缀并截掉残缺长度字段。新提交从该位置追加，再次恢复能读到 b=2。
+
+Preserve the prefix through the last valid frame and truncate the torn length field before appending. The next replay recovers b=2.
+
 [中文](#中文) · [English](#english)
 
 ## 中文
