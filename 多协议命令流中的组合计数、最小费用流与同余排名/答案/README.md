@@ -10,10 +10,6 @@
 2. 线性同余模块拆分各行的素幂因子，为各变量后缀缓存列生成的像。前缀给定后扣除其贡献，通过剩余向量的可达性和纤维大小计数，再按可行前缀块执行排名和反查。
 3. 公开用例 `sample_06` 专门触发新增线性同余路径。其余组合用例检查其他模块的交错执行。不同模块使用相同编号时，只从自身的状态和缓存中查询。
 
-### 验证
-
-[参赛提交](reference/hex.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 7 项公开测试。 对方原私有判据未留存。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. The linear-congruence module factors row moduli into prime powers and caches the column image for each variable suffix. Subtract each fixed prefix, test whether the residual vector is reachable, and use fiber sizes to count solutions and rank or unrank by prefix blocks.
 3. Public case `sample_06` specifically exercises the added linear-congruence path. The other cases exercise interleaving of the earlier modules. A module must use only its own state and cache even if another module uses the same identifier.
 
-### Verification
-
-[Archived submission](reference/hex.py). From this problem's directory, run `python 答案/评测/grade.py` to run 7 public tests. The original private suite is unavailable.
+[完整解答 / Solution](hex.py)
