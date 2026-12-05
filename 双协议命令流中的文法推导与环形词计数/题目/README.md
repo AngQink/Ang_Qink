@@ -9,6 +9,91 @@
 
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 
+## 公开小题 / Public subproblems
+
+这道题有 8 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 8 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 区分免费循环和不可生成单词 / Distinguish free cycles from unproductive words
+
+处理以下 8 条命令并按原顺序给出恰好 8 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `infinite`, `possible`, `ways`, `witness` 等字段。
+
+Process the 8 commands below and return exactly 8 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `infinite`, `possible`, `ways`, `witness` as applicable.
+
+`ink_init` → `ink_parse` → `ink_parse` → `ink_parse` → `ink_save` → `ink_parse` → `ink_weight` → `ink_minways`
+
+[输入 / Input](workspace/samples/sample_00.ndjson)
+
+### 2. 两套状态的改权和清零 / Keep updates and zero results in separate states
+
+处理以下 30 条命令并按原顺序给出恰好 30 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `length`, `necklaces`, `periods`, `possible`, `words` 等字段。
+
+Process the 30 commands below and return exactly 30 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `length`, `necklaces`, `periods`, `possible`, `words` as applicable.
+
+`ink_init` → `mirror_init` → `mirror_weight` → `mirror_orbit` → `ink_minways` → `mirror_weight` → `ink_enable` → `ink_parse` → `ink_parse` → `mirror_orbit` → `ink_minways` → `ink_weight` → `ink_parse` → `ink_parse` → `ink_weight` → `ink_weight` → `mirror_edge` → `mirror_edge` → `ink_weight` → `ink_minways` → `ink_enable` → `ink_minways` → `ink_minways` → `ink_parse` → `ink_minways` → `ink_weight` → `ink_weight` → `mirror_weight` → `ink_parse` → `mirror_weight`
+
+[输入 / Input](workspace/samples/sample_01.ndjson)
+
+### 3. 空串的费用与无限性变化 / Update the cost and infinitude of epsilon derivations
+
+处理以下 24 条命令并按原顺序给出恰好 24 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `cost`, `fixed`, `infinite`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `witness`, `words` 等字段。
+
+Process the 24 commands below and return exactly 24 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `cost`, `fixed`, `infinite`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `witness`, `words` as applicable.
+
+`mirror_init` → `ink_init` → `mirror_edge` → `ink_minways` → `ink_save` → `ink_weight` → `mirror_save` → `mirror_save` → `ink_parse` → `ink_save` → `ink_minways` → `ink_parse` → `ink_save` → `ink_weight` → `mirror_orbit` → `ink_minways` → `ink_save` → `mirror_orbit` → `ink_weight` → `mirror_edge` → `ink_parse` → `ink_minways` → `ink_parse` → `ink_weight`
+
+[输入 / Input](workspace/samples/sample_02.ndjson)
+
+### 4. 交错处理无词和无推导 / Handle empty orbit sets and impossible derivations
+
+处理以下 22 条命令并按原顺序给出恰好 22 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `length`, `necklaces`, `periods`, `possible`, `words` 等字段。
+
+Process the 22 commands below and return exactly 22 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `length`, `necklaces`, `periods`, `possible`, `words` as applicable.
+
+`ink_init` → `mirror_init` → `mirror_orbit` → `mirror_orbit` → `ink_minways` → `mirror_orbit` → `ink_save` → `ink_parse` → `ink_minways` → `ink_parse` → `ink_minways` → `ink_enable` → `mirror_orbit` → `ink_minways` → `ink_enable` → `ink_minways` → `ink_enable` → `ink_parse` → `ink_save` → `ink_minways` → `ink_parse` → `ink_enable`
+
+[输入 / Input](workspace/samples/sample_03.ndjson)
+
+### 5. 更新后切换最小空树大小 / Change the smallest epsilon tree across updates
+
+处理以下 34 条命令并按原顺序给出恰好 34 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `words` 等字段。
+
+Process the 34 commands below and return exactly 34 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `words` as applicable.
+
+`mirror_init` → `ink_init` → `ink_minways` → `ink_weight` → `ink_weight` → `ink_parse` → `mirror_orbit` → `ink_save` → `mirror_orbit` → `mirror_orbit` → `ink_weight` → `mirror_edge` → `mirror_save` → `ink_parse` → `ink_minways` → `ink_parse` → `ink_weight` → `mirror_edge` → `ink_minways` → `ink_weight` → `ink_weight` → `ink_save` → `mirror_save` → `mirror_save` → `ink_parse` → `mirror_orbit` → `mirror_save` → `mirror_orbit` → `ink_minways` → `ink_save` → `ink_parse` → `ink_parse` → `ink_save` → `mirror_orbit`
+
+[输入 / Input](workspace/samples/sample_04.ndjson)
+
+### 6. 大空树与恢复文法状态 / Count a large epsilon tree across grammar restore
+
+处理以下 24 条命令并按原顺序给出恰好 24 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `words` 等字段。
+
+Process the 24 commands below and return exactly 24 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `words` as applicable.
+
+`ink_init` → `mirror_init` → `ink_weight` → `ink_parse` → `ink_save` → `ink_weight` → `ink_save` → `ink_load` → `ink_parse` → `ink_minways` → `mirror_edge` → `mirror_orbit` → `mirror_edge` → `mirror_orbit` → `mirror_weight` → `ink_parse` → `mirror_weight` → `mirror_orbit` → `ink_minways` → `mirror_orbit` → `ink_save` → `ink_minways` → `ink_parse` → `ink_minways`
+
+[输入 / Input](workspace/samples/sample_05.ndjson)
+
+### 7. 修改镜像边移除唯一环形词 / Remove the sole mirror word by editing an edge
+
+处理以下 20 条命令并按原顺序给出恰好 20 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `length`, `necklaces`, `periods`, `possible`, `words` 等字段。
+
+Process the 20 commands below and return exactly 20 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `length`, `necklaces`, `periods`, `possible`, `words` as applicable.
+
+`mirror_init` → `ink_init` → `ink_parse` → `mirror_orbit` → `mirror_edge` → `mirror_orbit` → `mirror_save` → `ink_parse` → `mirror_weight` → `ink_save` → `ink_parse` → `ink_save` → `mirror_orbit` → `mirror_edge` → `mirror_weight` → `mirror_orbit` → `ink_save` → `ink_save` → `ink_parse` → `mirror_save`
+
+[输入 / Input](workspace/samples/sample_06.ndjson)
+
+### 8. 超宽文法代价与镜像查询交错 / Interleave wide derivation costs and orbit queries
+
+处理以下 24 条命令并按原顺序给出恰好 24 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `cost`, `fixed`, `infinite`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `witness`, `words` 等字段。
+
+Process the 24 commands below and return exactly 24 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `cost`, `fixed`, `infinite`, `length`, `necklaces`, `nodes`, `periods`, `possible`, `ways`, `witness`, `words` as applicable.
+
+`mirror_init` → `ink_init` → `ink_enable` → `mirror_save` → `ink_parse` → `ink_weight` → `ink_parse` → `mirror_weight` → `ink_minways` → `ink_minways` → `ink_minways` → `mirror_orbit` → `ink_parse` → `ink_save` → `ink_minways` → `ink_parse` → `mirror_save` → `mirror_weight` → `ink_save` → `ink_enable` → `mirror_orbit` → `ink_weight` → `ink_parse` → `ink_parse`
+
+[输入 / Input](workspace/samples/sample_07.ndjson)
 
 [中文](#中文) · [English](#english)
 
