@@ -4,3 +4,4 @@
 **/评测/judge/** whitespace=cr-at-eol,-blank-at-eof
 **/题目/samples/** whitespace=cr-at-eol,-blank-at-eof
 **/答案/reference/** whitespace=cr-at-eol,-blank-at-eof
+*.pyz binary
