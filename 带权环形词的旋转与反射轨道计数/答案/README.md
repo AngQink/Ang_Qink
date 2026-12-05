@@ -10,10 +10,6 @@
 2. 旋转不动词按 gcd 归到周期约束。对反射，需要按轴类型和颜色对合分别约束固定点与成对点；折叠环只沿半段转移。用 Burnside 计数轨道，用 Möbius 反演得到精确周期。
 3. 除以群阶必须作为整数除法处理。用扩大的计数模数保留足够的信息，避免对合数模数下的不可逆因子取逆。矩阵幂的成本随长度仅对数增长，轴分类及因子枚举另计。
 
-### 验证
-
-[参考实现](reference/mirror.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 16 项公开测试。 同一命令接着运行 96 项原正式评测（Windows）。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. Group rotation-fixed words by the period restriction determined by the gcd. For reflections, enforce separate conditions for fixed and paired positions according to the axis type and color involution. Count transitions on the folded half-cycle. Apply Burnside's lemma for orbits and Möbius inversion for exact periods.
 3. Treat division by the group order as integer division. Working modulo a suitable multiple preserves enough information when the divisor is not invertible modulo the target modulus. Matrix exponentiation is logarithmic in word length, with additional work for axis classes and divisor enumeration.
 
-### Verification
-
-[Reference implementation](reference/mirror.py). From this problem's directory, run `python 答案/评测/grade.py` to run 16 public tests. The same command then runs 96 original contest cases on Windows.
+[完整解答 / Solution](mirror.py)
