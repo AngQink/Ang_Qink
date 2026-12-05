@@ -9,6 +9,65 @@
 
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 
+## 公开小题 / Public subproblems
+
+这道题有 3 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 3 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 执行变体的停机指令 / Execute the variant HALT
+
+从标准输入读取下面的 LF 输入，严格匹配本例的 stdout、stderr 和退出码 0。
+
+Read the following LF input and match this case's stdout, stderr and exit code 0 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/01_c_halt/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+INIT 07000000 00 0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000
+RUN 100
+~~~
+
+</details>
+
+### 2. 报告变体的非法操作码 / Report an invalid variant opcode
+
+从标准输入读取下面的 LF 输入，严格匹配本例的 stdout、stderr 和退出码 0。
+
+Read the following LF input and match this case's stdout, stderr and exit code 0 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/02_c_bad_opcode/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+INIT 0b000000 00 0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000
+RUN 100
+~~~
+
+</details>
+
+### 3. 变体的零周期上限 / Handle the variant's zero-cycle limit
+
+从标准输入读取下面的 LF 输入，严格匹配本例的 stdout、stderr 和退出码 0。
+
+Read the following LF input and match this case's stdout, stderr and exit code 0 byte for byte.
+
+[原始输入字节 / Original input bytes](workspace/samples/03_c_limit/input.bin)
+
+<details>
+<summary>输入内容 / Input text</summary>
+
+~~~text
+INIT 16000000 00 0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000
+RUN 0
+~~~
+
+</details>
 
 [原题规格 / Original specification](#spec-zh)
 
