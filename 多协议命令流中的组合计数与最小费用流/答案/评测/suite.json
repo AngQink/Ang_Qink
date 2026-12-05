@@ -1,0 +1,5 @@
+{
+  "entrypoint": "penta.py",
+  "public_runner": "unittest",
+  "public_cases": 6
+}

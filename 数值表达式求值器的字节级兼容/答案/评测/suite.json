@@ -1,0 +1,5 @@
+{
+  "entrypoint": "glyph.py",
+  "public_runner": "sample",
+  "public_cases": 5
+}

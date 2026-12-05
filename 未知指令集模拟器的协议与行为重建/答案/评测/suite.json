@@ -1,0 +1,5 @@
+{
+  "entrypoint": "ghost.py",
+  "public_runner": "sample",
+  "public_cases": 3
+}

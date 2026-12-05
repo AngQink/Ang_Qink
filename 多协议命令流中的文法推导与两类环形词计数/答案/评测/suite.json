@@ -1,0 +1,5 @@
+{
+  "entrypoint": "triplex.py",
+  "public_runner": "unittest",
+  "public_cases": 6
+}
