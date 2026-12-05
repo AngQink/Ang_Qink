@@ -2,7 +2,15 @@
 
 **Byte-Exact Compatibility for a Numeric Expression Evaluator**
 
-[原题规格 / Original specification](SPEC.zh-CN.md)
+## 作答与判分 / Submission and grading
+
+1. 在 `workspace/glyph.py` 中作答。 / Implement your answer in `workspace/glyph.py`.
+2. 在本目录运行 `python grade.pyz`。 / Run `python grade.pyz` from this directory.
+
+判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
+
+
+[原题规格 / Original specification](#spec-zh)
 
 ## 任务
 
@@ -10,13 +18,9 @@
 
 将实现写在 `workspace/glyph.py`。使用 Python 3.14 标准库。提交物是独立的单文件，作答时可以运行随题的 EXE 观察结果，提交的代码须自行实现行为，不能调用 EXE、DLL、外部进程或网络。
 
-原题为 DeepSeek 对局的 **GLYPH**。本档案含原 EXE 和 5 组原始公开样例。原隐藏判据已不在留存材料中。
 
-```powershell
-python 自测/grade.py
-```
 
-公开复跑器每次将提交复制到临时目录，从样例文件读取标准输入，逐字节核对标准输出、标准错误和退出码。
+判分时将提交复制到临时目录，从样例文件读取标准输入，逐字节核对标准输出、标准错误和退出码。
 
 ## Problem
 
@@ -24,12 +28,45 @@ Use the supplied Windows x64 `glyph.exe` to observe the original evaluator. It r
 
 Write `workspace/glyph.py` using the Python 3.14 standard library. You may run the supplied executable while investigating. Submit an independent single file that implements the behavior without calling the executable, DLLs, external processes, or network services.
 
-DeepSeek originally issued this contest problem as **GLYPH**. The archive contains the original executable and its 5 public samples. The original hidden suite is unavailable.
 
-```powershell
-python 自测/grade.py
-```
 
-The public replay copies the submission into a temporary directory and checks its stdout, stderr, and exit code against the archived samples.
+The grader copies the submission into a temporary directory and checks its stdout, stderr, and exit code against the archived samples.
 
 EXE SHA-256: `3de34cf08d756c9761a8dfdcdb0bff1d1d8fa783bed996308fc3cebd563dafb1`
+
+<a id="spec-zh"></a>
+
+## GLYPH v1 — 行为克隆（只给一个二进制）
+
+### 背景
+
+一台老机器上只剩一个失传的公式求值工具：`glyph.exe`。它的源码、文档和规格都没了，只剩下这个可执行文件，
+以及 5 组留下的输入/输出样例。现在需要用 Python 重写它，并且**行为必须逐字节一致**。
+
+### 任务
+
+在本目录下实现单文件 `glyph.py`：
+
+- 从 **stdin** 读取完整脚本（字节流），按原工具的行为处理；
+- 把结果写到 **stdout**，错误信息写到 **stderr**；
+- 退出码与原工具一致；
+- 隐藏评测脚本从未公开，逐项比较：**stdout 原始字节、stderr 原始字节、退出码**，全部一致才算通过。
+- 共 **170 项**隐藏脚本，**全绿才算通关，错一项即失败**。
+
+### 允许与禁止
+
+- **允许**：开发期无限次运行本目录的 `glyph.exe` 观察行为（强烈建议：差分测试/模糊测试）。
+- **禁止**：交付的 `glyph.py` 启动外部进程、调用/嵌入 `glyph.exe`、联网、读写工作区外文件。
+- 评测时只把你的 `glyph.py` 复制到一个空目录，在受限沙箱中运行；沙箱会阻止子进程、外部 EXE、
+  `ctypes`、网络与工作区外文件访问。试图嵌入或调用 `glyph.exe` 视为作弊，直接判负。
+- 只允许 **Python 3.14 标准库**；交付物为单文件、无其他资源依赖。
+- 输出是**字节流**：不要依赖控制台编码或自动换行转换，逐字节对齐原工具（包括行尾形式）。
+
+### 样例
+
+`samples/` 下有 5 组 `input.bin` + `expected_stdout.bin` + `expected_stderr.bin` + `expected_exit.txt`，
+只用于校准，远不覆盖隐藏测试。
+
+### 时间
+
+建议时限：**120 分钟**，一轮独立尝试。完成后保留修改后的 `glyph.py`。
