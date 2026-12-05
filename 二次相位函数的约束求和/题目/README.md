@@ -10,6 +10,89 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 13 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 13 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 区分振幅抵消和无解 / Separate cancellation from inconsistency
+
+对 Q(x)=2x 求和，再在矛盾约束 0·x=1 下求和。
+
+Sum Q(x)=2x, then add the constraint 0·x=1.
+
+### 2. 二次边的相位干涉 / Evaluate a quadratic edge
+
+对 Q(x,y)=2xy 的四个向量求和。
+
+Sum Q(x,y)=2xy over all four binary vectors.
+
+### 3. 翻转变量后的相位 / Evaluate flipped phase
+
+翻转 Q(x)=x 中的 x，查询 x=0 及总振幅。
+
+Flip x in Q(x)=x and query phase at zero and the sum.
+
+### 4. 整体相位修改 / Apply a global phase shift
+
+常数相位从 1 减到 0，比较修改前后的和。
+
+Reduce a constant phase from one to zero and compare both sums.
+
+### 5. 按题面位序选见证 / Use displayed bit order
+
+在两个零相位变量上施加 x₀⊕x₁=1，返回最小向量和自由维数。
+
+Constrain two zero-phase variables by x₀⊕x₁=1 and report minimum and dimension.
+
+### 6. 奇线性相位求和 / Sum an odd linear phase
+
+对 Q(x)=x 的两个取值求和并返回见证。
+
+Sum Q(x)=x over both bit values and return the witness.
+
+### 7. 左右快照互换后的共轭 / Conjugate after swapping snapshots
+
+保存 Q₀(x)=0 与 Q₁(x)=x，计算两个方向的重叠。
+
+Save Q₀(x)=0 and Q₁(x)=x and query both overlap directions.
+
+### 8. 在线刷新查询结果 / Flush phase responses online
+
+保持 stdin 打开，依次发 init 和 ask，每步在 5 秒内响应。
+
+Keep stdin open, send init and ask, and receive each reply within five seconds.
+
+### 9. 逐条复算相位样例 / Replay the phase example
+
+执行 workspace/samples/demo.ndjson，逐行核对成对的预期输出。
+
+Run workspace/samples/demo.ndjson and match its expected output.
+
+### 10. 快照与有符号增量边界 / Restore a snapshot across signed deltas
+
+使用 63 号快照，恢复后分别施加 −2⁶³ 与 2⁶³−1 的全局增量。
+
+Use snapshot slot 63 and apply −2⁶³ and 2⁶³−1 after restoring.
+
+### 11. 交换两个变量 / Swap variables
+
+交换 Q(x,y)=x+2y 的变量，查询 10 与 01 的相位。
+
+Swap the variables in Q(x,y)=x+2y and query 10 and 01.
+
+### 12. 异或代换产生二次项 / Keep the quadratic term in XOR substitution
+
+在 Q(x,y)=x 中用 x⊕y 代换 x，求 11 的相位及总振幅。
+
+Replace x by x⊕y in Q(x,y)=x, then query 11 and the sum.
+
+### 13. 零变量的常数相位 / Evaluate a zero-variable form
+
+零变量、常相位 3，查询空串的相位与振幅。
+
+Use no variables and constant phase 3; query the empty vector and amplitude.
 
 [中文](#中文) · [English](#english)
 
