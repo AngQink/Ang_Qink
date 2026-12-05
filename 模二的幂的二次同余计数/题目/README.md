@@ -10,6 +10,333 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 16 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 16 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 平方同余的低位见证序 / Order square roots by low bits
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":1,"bits":4,"q":[[1]],"linear":[0],"constant":0}
+{"op":"solve","target":9,"locks":[[0,0]],"witness":true}
+{"op":"solve","target":9,"locks":[[2,3]],"witness":true}
+~~~
+
+</details>
+
+### 2. 跨变量交错比较位平面 / Compare interleaved bit planes
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":2,"q":[[0,0],[0,0]],"linear":[1,2],"constant":0}
+{"op":"solve","target":2,"locks":[[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 3. 乘积同余按 2 进赋值计数 / Count product congruences by valuations
+
+处理以下 4 条命令并按原顺序给出恰好 4 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 4 commands below and return exactly 4 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":3,"q":[[0,1],[0,0]],"linear":[0,0],"constant":0}
+{"op":"solve","target":0,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"solve","target":1,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"solve","target":2,"locks":[[0,0],[0,0]],"witness":false}
+~~~
+
+</details>
+
+### 4. 二元二次块的可达余数 / Find residues attainable by a binary block
+
+处理以下 4 条命令并按原顺序给出恰好 4 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 4 commands below and return exactly 4 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":3,"q":[[1,1],[0,1]],"linear":[0,0],"constant":0}
+{"op":"solve","target":0,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"solve","target":1,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"solve","target":2,"locks":[[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 5. 二次多项式只取偶数 / Use the even image of x²+x
+
+处理以下 4 条命令并按原顺序给出恰好 4 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 4 commands below and return exactly 4 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":1,"bits":4,"q":[[1]],"linear":[1],"constant":0}
+{"op":"solve","target":2,"locks":[[0,0]],"witness":true}
+{"op":"solve","target":3,"locks":[[0,0]],"witness":true}
+{"op":"solve","target":0,"locks":[[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 6. 一元线性尾项按奇偶消元 / Eliminate an odd-coefficient linear tail
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":3,"q":[[1,0],[0,1]],"linear":[1,0],"constant":0}
+{"op":"solve","target":1,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"solve","target":2,"locks":[[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 7. 保留相关平方的自由度 / Keep the free direction in a correlated square
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":4,"q":[[1,2],[0,1]],"linear":[0,0],"constant":0}
+{"op":"solve","target":9,"locks":[[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 8. 各变量锁定位数不同 / Handle locks of unequal widths
+
+处理以下 4 条命令并按原顺序给出恰好 4 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 4 commands below and return exactly 4 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":4,"q":[[1,2],[0,3]],"linear":[2,4],"constant":1}
+{"op":"solve","target":5,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"solve","target":5,"locks":[[0,0],[1,1]],"witness":true}
+{"op":"solve","target":1,"locks":[[2,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 9. 所有变量锁满时直接验值 / Check a fully locked vector directly
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":5,"q":[[3,1],[0,2]],"linear":[1,2],"constant":-3}
+{"op":"solve","target":8,"locks":[[5,17],[5,23]],"witness":true}
+{"op":"solve","target":9,"locks":[[5,17],[5,23]],"witness":true}
+~~~
+
+</details>
+
+### 10. 常值多项式的自由提升 / Count free lifts of a constant form
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":3,"bits":5,"q":[[0,0,0],[0,0,0],[0,0,0]],"linear":[0,0,0],"constant":-1}
+{"op":"solve","target":31,"locks":[[2,1],[0,0],[5,17]],"witness":true}
+{"op":"solve","target":0,"locks":[[0,0],[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 11. 可行时也可省略见证 / Omit an unrequested witness
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":1,"bits":6,"q":[[2]],"linear":[3],"constant":-7}
+{"op":"solve","target":3,"locks":[[0,0]],"witness":false}
+{"op":"solve","target":3,"locks":[[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 12. 修改系数与深复制快照 / Deep-copy coefficient snapshots
+
+处理以下 11 条命令并按原顺序给出恰好 11 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 11 commands below and return exactly 11 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `save` → `solve` → `quad` → `solve` → `load` → `solve` → `linear` → `solve` → `load` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":4,"q":[[1,1],[0,3]],"linear":[2,0],"constant":1}
+{"op":"save","slot":31}
+{"op":"solve","target":0,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"quad","i":0,"j":1,"value":0}
+{"op":"solve","target":0,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"load","slot":31}
+{"op":"solve","target":0,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"linear","i":1,"value":7}
+{"op":"solve","target":0,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"load","slot":31}
+{"op":"solve","target":0,"locks":[[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 13. 负系数归一与哈希位宽 / Normalize signed coefficients and hash the correct width
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":1,"bits":9,"q":[[-9223372036854775808]],"linear":[-9223372036854775807],"constant":9223372036854775807}
+{"op":"solve","target":0,"locks":[[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 14. 一位域的二次项 / Evaluate the one-bit domain
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":3,"bits":1,"q":[[1,1,0],[0,0,1],[0,0,1]],"linear":[1,0,1],"constant":0}
+{"op":"solve","target":0,"locks":[[0,0],[0,0],[0,0]],"witness":true}
+{"op":"solve","target":1,"locks":[[0,0],[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 15. 模等价更新不改变解集 / Keep equivalent coefficients invariant
+
+处理以下 7 条命令并按原顺序给出恰好 7 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。
+
+Process the 7 commands below and return exactly 7 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable.
+
+`init` → `solve` → `quad` → `solve` → `linear` → `constant` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":1,"bits":4,"q":[[1]],"linear":[0],"constant":0}
+{"op":"solve","target":9,"locks":[[0,0]],"witness":true}
+{"op":"quad","i":0,"j":0,"value":17}
+{"op":"solve","target":9,"locks":[[0,0]],"witness":true}
+{"op":"linear","i":0,"value":32}
+{"op":"constant","value":-16}
+{"op":"solve","target":9,"locks":[[0,0]],"witness":true}
+~~~
+
+</details>
+
+### 16. 交叉项与线性项的独立更新 / Update one off-diagonal term and affine shifts
+
+处理以下 8 条命令并按原顺序给出恰好 8 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `count`, `possible`, `witness` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 8 commands below and return exactly 8 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `count`, `possible`, `witness` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve` → `quad` → `solve` → `linear` → `linear` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","variables":2,"bits":3,"q":[[0,0],[0,0]],"linear":[0,0],"constant":0}
+{"op":"solve","target":1,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"quad","i":0,"j":1,"value":1}
+{"op":"solve","target":1,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"linear","i":0,"value":1}
+{"op":"linear","i":1,"value":1}
+{"op":"solve","target":1,"locks":[[0,0],[0,0]],"witness":true}
+{"op":"solve","target":3,"locks":[[0,0],[0,0]],"witness":true}
+~~~
+
+</details>
 
 [中文](#中文) · [English](#english)
 
