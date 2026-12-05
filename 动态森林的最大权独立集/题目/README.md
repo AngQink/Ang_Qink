@@ -10,6 +10,59 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 8 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 8 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 断边和连边后的连通分量 / Update components after cutting and linking
+
+对权重 [4,1,5,2] 的四点链断开 1–2，再连上 3–0，查询分量大小和两点约束。
+
+Cut 1–2 in the four-node path weighted [4,1,5,2], then add 3–0 and query component size and endpoint constraints.
+
+### 2. 精确比较超过 64 位的总权重 / Compare scores beyond 64 bits exactly
+
+令星形中心权重为 M=2⁶³−1，两叶权重先各为 2⁶²−1，再改成 M，查询最优值。
+
+Use center weight M=2⁶³−1 and leaf weights 2⁶²−1, then raise both leaves to M. Query the optimum.
+
+### 3. 负权顶点被强制选入 / Handle forced negative weights
+
+三点链两端权重为 −2⁶³，中间为 −1。指定选两端，并查询无约束最优。
+
+Use a three-node path with end weights −2⁶³ and middle weight −1. Query with both ends forced in and without constraints.
+
+### 4. 计数模合数后为零 / Count modulo a composite across query roots
+
+四点树的边是 0–1、0–2、2–3，权重为 [−1,0,0,0]，模 6。依次从 0、1、2、3、0、2、1、3 查询。
+
+Use edges 0–1, 0–2 and 2–3 with weights [−1,0,0,0] and modulus 6. Query from 0,1,2,3,0,2,1,3.
+
+### 5. 计入查询路径外的分支 / Include branches outside the queried path
+
+边为 0–1、1–2、1–3，权重 [4,1,4,100]。分别指定选 0、2 和选 1、3。
+
+Use edges 0–1, 1–2 and 1–3 with weights [4,1,4,100]. Force in 0 and 2, then force in 1 and 3.
+
+### 6. 保持输入打开时返回结果 / Flush replies before EOF
+
+在 stdin 打开时依次发送单个零权节点的 init 和 ask，两次都在 5 秒内返回，EOF 后正常退出。
+
+Send init and ask for a single zero-weight node while stdin stays open. Each reply must arrive within five seconds.
+
+### 7. 逐行重放森林样例 / Replay the forest example
+
+执行 workspace/samples/demo.ndjson，按顺序验证改权、断边、重连和查询的全部响应。
+
+Run workspace/samples/demo.ndjson and match all weight updates, disconnections, reconnections and queries in order.
+
+### 8. 零余数与可行性 / Separate a zero residue from infeasibility
+
+三个零权点构成星形，模 4。比较无约束、排除中心和对中心同时给两种相反条件。
+
+Use three zero-weight nodes in a star modulo 4. Compare unrestricted queries, excluding the center and contradictory states on the same node.
 
 [中文](#中文) · [English](#english)
 
