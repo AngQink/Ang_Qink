@@ -1,5 +1,0 @@
-{
-  "entrypoint": "anchor.py",
-  "public_runner": "unittest",
-  "public_cases": 16
-}

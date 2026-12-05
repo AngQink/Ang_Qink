@@ -10,10 +10,6 @@
 2. 否则收缩尚不可达的零费用源强连通分量。按每条入边在分量内的落点计算内部根树数量，乘进该入边的权重。保留所有费用相同的入边选择，避免只返回任选一棵最优树。
 3. 通过强制或禁止边反复调用最优费用与计数求解，分别求前缀分支大小和边参与次数。排名和反查按题面的边向量顺序遍历，只接受仍达到全局最优费用的分支。
 
-### 验证
-
-[参考实现](reference/anchor.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 16 项公开测试。 同一命令接着运行 128 项原正式评测（Windows）。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. Otherwise contract an unreachable source strongly connected component of the zero-cost graph. Multiply each entering edge's multiplicity by the number of internal trees rooted at its endpoint. Preserve all equal-cost entry choices so the count covers every optimum.
 3. Evaluate prefix branch sizes and edge participation by repeatedly solving with forced or forbidden edges. Ranking and unranking traverse the specified edge-vector order and accept only branches that retain the global minimum cost.
 
-### Verification
-
-[Reference implementation](reference/anchor.py). From this problem's directory, run `python 答案/评测/grade.py` to run 16 public tests. The same command then runs 128 original contest cases on Windows.
+[完整解答 / Solution](anchor.py)
