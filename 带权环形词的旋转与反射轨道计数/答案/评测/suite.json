@@ -1,0 +1,5 @@
+{
+  "entrypoint": "mirror.py",
+  "public_runner": "unittest",
+  "public_cases": 16
+}

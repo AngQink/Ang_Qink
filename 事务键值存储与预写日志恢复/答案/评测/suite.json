@@ -1,0 +1,5 @@
+{
+  "entrypoint": "chronicle.py",
+  "public_runner": "pytest",
+  "public_cases": 5
+}
