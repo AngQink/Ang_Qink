@@ -10,10 +10,6 @@
 2. 在可行流的残量图上使用费用缩放求最优值和势。零约化费用残量边形成保持总费用不变的可移动空间。某边增减可通过相反方向的残量通路补偿，再用最大流求允许变化量。
 3. 按边 ID 逐个最小化并冻结，得到字典序最小最优流。区间查询分别最大化和最小化目标边，不能沿用规范化时冻结的其他边。注意负费用环、自环和固定边无残量。
 
-### 验证
-
-[参考实现](reference/tide.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 16 项公开测试。 同一命令接着运行 112 项原正式评测（Windows）。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. Use cost scaling on the residual graph of a feasible flow to obtain an optimum and potentials. Zero reduced-cost residual arcs describe moves that preserve the objective. A change on one arc must be compensated by residual paths in the opposite direction. Max flow gives the permitted variation.
 3. Minimize and freeze edges in ID order to obtain the lexicographically smallest optimal flow. For interval queries, maximize and minimize the target edge separately without retaining fixings introduced for canonicalization. Account for negative-cost cycles, self-loops, and fixed edges with no residual flexibility.
 
-### Verification
-
-[Reference implementation](reference/tide.py). From this problem's directory, run `python 答案/评测/grade.py` to run 16 public tests. The same command then runs 112 original contest cases on Windows.
+[完整解答 / Solution](tide.py)
