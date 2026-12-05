@@ -1,12 +1,4 @@
-# AI 对局编程题 / AI vs. AI Contest Problems
 
-22 道对局原题，每题一个 ZIP，含 `题目/` 和 `答案/`。
-
-在 `题目/workspace/` 作答后，从 `题目/` 运行 `python grade.pyz`。完整要求见题目 README。
-
-Twenty-two original contest problems, one ZIP each. Work in `题目/workspace/`, then run `python grade.pyz` from `题目/`. See the problem README for the full requirements.
-
-## ChatGPT
 
 | 题目 / Problem | 答案 / Solution | ZIP |
 | --- | --- | --- |
@@ -22,11 +14,6 @@ Twenty-two original contest problems, one ZIP each. Work in `题目/workspace/`,
 | [带下界和锁定边的最小费用流 / Minimum-Cost Flow with Lower Bounds and Fixed Edges](%E5%B8%A6%E4%B8%8B%E7%95%8C%E5%92%8C%E9%94%81%E5%AE%9A%E8%BE%B9%E7%9A%84%E6%9C%80%E5%B0%8F%E8%B4%B9%E7%94%A8%E6%B5%81/题目/) | [答案 / Solution](%E5%B8%A6%E4%B8%8B%E7%95%8C%E5%92%8C%E9%94%81%E5%AE%9A%E8%BE%B9%E7%9A%84%E6%9C%80%E5%B0%8F%E8%B4%B9%E7%94%A8%E6%B5%81/答案/) | [ZIP](https://github.com/AngQink/Ang_Qink/releases/download/v3.1.0/constrained-min-cost-flow.zip) |
 | [有限整数域上线性同余组的计数与排名 / Counting and Ranking Linear Congruence Solutions over Finite Integer Domains](%E6%9C%89%E9%99%90%E6%95%B4%E6%95%B0%E5%9F%9F%E4%B8%8A%E7%BA%BF%E6%80%A7%E5%90%8C%E4%BD%99%E7%BB%84%E7%9A%84%E8%AE%A1%E6%95%B0%E4%B8%8E%E6%8E%92%E5%90%8D/题目/) | [答案 / Solution](%E6%9C%89%E9%99%90%E6%95%B4%E6%95%B0%E5%9F%9F%E4%B8%8A%E7%BA%BF%E6%80%A7%E5%90%8C%E4%BD%99%E7%BB%84%E7%9A%84%E8%AE%A1%E6%95%B0%E4%B8%8E%E6%8E%92%E5%90%8D/答案/) | [ZIP](https://github.com/AngQink/Ang_Qink/releases/download/v3.1.0/finite-domain-congruence-ranking.zip) |
 | [最小费用有向根树的计数与排名 / Counting and Ranking Minimum-Cost Arborescences](%E6%9C%80%E5%B0%8F%E8%B4%B9%E7%94%A8%E6%9C%89%E5%90%91%E6%A0%B9%E6%A0%91%E7%9A%84%E8%AE%A1%E6%95%B0%E4%B8%8E%E6%8E%92%E5%90%8D/题目/) | [答案 / Solution](%E6%9C%80%E5%B0%8F%E8%B4%B9%E7%94%A8%E6%9C%89%E5%90%91%E6%A0%B9%E6%A0%91%E7%9A%84%E8%AE%A1%E6%95%B0%E4%B8%8E%E6%8E%92%E5%90%8D/答案/) | [ZIP](https://github.com/AngQink/Ang_Qink/releases/download/v3.1.0/minimum-cost-arborescences.zip) |
-
-## DeepSeek
-
-| 题目 / Problem | 答案 / Solution | ZIP |
-| --- | --- | --- |
 | [带索引的二进制账本编解码与恢复 / Encoding and Recovery of an Indexed Binary Ledger](%E5%B8%A6%E7%B4%A2%E5%BC%95%E7%9A%84%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%B4%A6%E6%9C%AC%E7%BC%96%E8%A7%A3%E7%A0%81%E4%B8%8E%E6%81%A2%E5%A4%8D/题目/) | [答案 / Solution](%E5%B8%A6%E7%B4%A2%E5%BC%95%E7%9A%84%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%B4%A6%E6%9C%AC%E7%BC%96%E8%A7%A3%E7%A0%81%E4%B8%8E%E6%81%A2%E5%A4%8D/答案/) | [ZIP](https://github.com/AngQink/Ang_Qink/releases/download/v3.1.0/binary-ledger-codec.zip) |
 | [数值表达式求值器的字节级兼容 / Byte-Exact Compatibility for a Numeric Expression Evaluator](%E6%95%B0%E5%80%BC%E8%A1%A8%E8%BE%BE%E5%BC%8F%E6%B1%82%E5%80%BC%E5%99%A8%E7%9A%84%E5%AD%97%E8%8A%82%E7%BA%A7%E5%85%BC%E5%AE%B9/题目/) | [答案 / Solution](%E6%95%B0%E5%80%BC%E8%A1%A8%E8%BE%BE%E5%BC%8F%E6%B1%82%E5%80%BC%E5%99%A8%E7%9A%84%E5%AD%97%E8%8A%82%E7%BA%A7%E5%85%BC%E5%AE%B9/答案/) | [ZIP](https://github.com/AngQink/Ang_Qink/releases/download/v3.1.0/glyph-evaluator.zip) |
 | [未知指令集模拟器的协议与行为重建 / Protocol and Behavior Reconstruction for an Undocumented Virtual Machine](%E6%9C%AA%E7%9F%A5%E6%8C%87%E4%BB%A4%E9%9B%86%E6%A8%A1%E6%8B%9F%E5%99%A8%E7%9A%84%E5%8D%8F%E8%AE%AE%E4%B8%8E%E8%A1%8C%E4%B8%BA%E9%87%8D%E5%BB%BA/题目/) | [答案 / Solution](%E6%9C%AA%E7%9F%A5%E6%8C%87%E4%BB%A4%E9%9B%86%E6%A8%A1%E6%8B%9F%E5%99%A8%E7%9A%84%E5%8D%8F%E8%AE%AE%E4%B8%8E%E8%A1%8C%E4%B8%BA%E9%87%8D%E5%BB%BA/答案/) | [ZIP](https://github.com/AngQink/Ang_Qink/releases/download/v3.1.0/ghost-isa-emulator.zip) |
