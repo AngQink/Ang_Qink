@@ -9,6 +9,71 @@
 
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 
+## 公开小题 / Public subproblems
+
+这道题有 6 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 6 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 分别维护两类环形词计数 / Keep the two circular-word calculations distinct
+
+处理以下 11 条命令并按原顺序给出恰好 11 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` 等字段。
+
+Process the 11 commands below and return exactly 11 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` as applicable.
+
+`euler_init` → `ink_init` → `mirror_init` → `ink_weight` → `mirror_edge` → `ink_enable` → `ink_enable` → `euler_count` → `euler_cycle` → `mirror_orbit` → `euler_save`
+
+[输入 / Input](workspace/samples/sample_00.ndjson)
+
+### 2. 同号存档与禁用文法规则 / Separate repeated snapshots from grammar toggles
+
+处理以下 10 条命令并按原顺序给出恰好 10 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` 等字段。
+
+Process the 10 commands below and return exactly 10 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` as applicable.
+
+`euler_init` → `ink_init` → `euler_save` → `ink_enable` → `euler_save` → `euler_save` → `ink_parse` → `euler_count` → `ink_save` → `euler_save`
+
+[输入 / Input](workspace/samples/sample_01.ndjson)
+
+### 3. 执行加环更新后求词数 / Count with Euler's updated edge inventory
+
+处理以下 12 条命令并按原顺序给出恰好 12 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` 等字段。
+
+Process the 12 commands below and return exactly 12 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` as applicable.
+
+`ink_init` → `euler_init` → `mirror_init` → `mirror_orbit` → `ink_parse` → `ink_save` → `euler_cycle` → `euler_count` → `ink_weight` → `mirror_edge` → `euler_save` → `ink_weight`
+
+[输入 / Input](workspace/samples/sample_02.ndjson)
+
+### 4. 区分可行性与零余数 / Distinguish feasibility from zero residues
+
+处理以下 8 条命令并按原顺序给出恰好 8 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` 等字段。
+
+Process the 8 commands below and return exactly 8 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` as applicable.
+
+`mirror_init` → `ink_init` → `euler_init` → `ink_enable` → `mirror_orbit` → `euler_save` → `euler_count` → `euler_cycle`
+
+[输入 / Input](workspace/samples/sample_03.ndjson)
+
+### 5. 镜像无词不阻碍另一环形词查询 / Keep Euler results independent of empty mirror counts
+
+处理以下 9 条命令并按原顺序给出恰好 9 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` 等字段。
+
+Process the 9 commands below and return exactly 9 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `bracelets`, `fixed`, `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` as applicable.
+
+`mirror_init` → `euler_init` → `ink_init` → `mirror_orbit` → `ink_enable` → `ink_weight` → `ink_weight` → `euler_cycle` → `euler_count`
+
+[输入 / Input](workspace/samples/sample_04.ndjson)
+
+### 6. 拒绝多次不合法推导而保留环形词结果 / Reject invalid derivations without changing Euler results
+
+处理以下 11 条命令并按原顺序给出恰好 11 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` 等字段。
+
+Process the 11 commands below and return exactly 11 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `fixed_rotations`, `length`, `necklaces`, `periods`, `possible`, `prefix_counts`, `witness`, `words` as applicable.
+
+`euler_init` → `ink_init` → `mirror_init` → `euler_save` → `ink_parse` → `euler_save` → `euler_count` → `mirror_save` → `ink_parse` → `ink_parse` → `ink_parse`
+
+[输入 / Input](workspace/samples/sample_05.ndjson)
 
 [中文](#中文) · [English](#english)
 
