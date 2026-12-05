@@ -10,6 +10,101 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 15 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 15 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 选左梳形见证 / Select the left comb
+
+用二元规则 1 与终结规则 99 解析 aaa。
+
+Parse aaa with binary rule 1 and terminal rule 99.
+
+### 2. 选右梳形见证 / Select the right comb
+
+用二元规则 9 与终结规则 2 解析 aaa，索取先序的六个位置。
+
+Parse aaa with binary rule 9 and terminal rule 2; request six preorder positions.
+
+### 3. 压缩巨大空串推导树 / Compress a huge epsilon tree
+
+23 层规则各重复下一层两次，最末使用空产生式。查询节点数和远端位置。
+
+Use 23 binary layers with identical children and an epsilon leaf. Query size and distant positions.
+
+### 4. 较长的最优树也计数 / Count longer optimal trees
+
+a 有一棵单节点和一棵两节点最优树，方案数模 2。
+
+Both one-node and two-node trees derive a at optimal cost. Count modulo two.
+
+### 5. 重复孩子独立计数 / Count repeated children independently
+
+根规则 9 有两个相同的孩子，每个孩子有空规则 1、2。
+
+Rule 9 has two identical child states with epsilon choices 1 and 2.
+
+### 6. 大费用和无符号编号哈希 / Use exact costs and unsigned hash IDs
+
+根与两个叶子的费用为 2⁶³−1，叶规则号为 2³²−1，查询 aa。
+
+Query aa with costs 2⁶³−1 on root and leaves, and leaf ID 2³²−1.
+
+### 7. 从无限最优树中选最短见证 / Find a shortest witness among infinitely many optima
+
+用零费用自循环和费用 3 的终结规则 7 生成 a。
+
+Derive a with a free self-loop and terminal rule 7 costing three.
+
+### 8. 节点数优先于编号 / Prioritize node count over IDs
+
+比较同价的三节点空串推导与规则 100 的单节点空串推导。
+
+Compare equal-cost epsilon trees of three nodes and one node, the latter using rule 100.
+
+### 9. 按数值比较规则号 / Compare rule IDs numerically
+
+依次给规则号 10、2，两者都直接生成 a 且同价。
+
+Provide equal terminal rules in the order 10,2.
+
+### 10. 正代价循环不进入最优推导 / Exclude positive-cost loops
+
+用代价 1 的自循环和代价 3 的终结规则查询 a。
+
+Query a with a self-loop costing one and a terminal rule costing three.
+
+### 11. 在线刷新文法输出 / Flush online grammar replies
+
+stdin 保持打开，发送 init 与 parse，在 5 秒内读到各自响应。
+
+Keep stdin open and get init and parse responses within five seconds.
+
+### 12. 重放加权文法样例 / Replay the weighted grammar sample
+
+执行 workspace/samples/demo.ndjson，逐行匹配成对的预期输出。
+
+Run workspace/samples/demo.ndjson and match the expected replies line by line.
+
+### 13. 禁用规则改权后恢复快照 / Restore a disabled rule's weight and flag
+
+保存初始规则，禁用并把成本改为 7，再启用，最后恢复快照。每个阶段查询 a。
+
+Save a rule, disable it and set cost seven, reenable it, then restore the snapshot. Query at each stage.
+
+### 14. 只有循环时无推导 / Reject an unproductive cycle
+
+仅用 A→A 查询空串。
+
+Query epsilon using only A→A.
+
+### 15. 目标之外的免费循环不影响计数 / Ignore free cycles outside the goal
+
+A 直接生成 a，另一个不可达符号有免费自循环和空规则。
+
+A directly produces a, while an unreachable symbol has a free loop and epsilon rule.
 
 [中文](#中文) · [English](#english)
 
