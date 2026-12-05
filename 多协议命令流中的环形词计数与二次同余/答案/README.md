@@ -10,10 +10,6 @@
 2. 二次同余先消去锁定位，再对余下二次式做保持可逆的块分解，用指数和计数。需要见证时按题目位序逐位固定，调用计数判断是否仍可完成。其他模块沿用图表、Euler 计数、转移矩阵三套方法。
 3. 特别核对多个模块同号快照与锁定位边界。返回见证前应验证它满足原式与锁定位。查询失败不得污染任一模块状态。
 
-### 验证
-
-[参赛提交](reference/quad.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 6 项公开测试。 对方原私有判据未留存。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. Eliminate locked bits in the quadratic congruence, decompose the remaining form by invertible transformations, and count with exponential sums. For a witness, fix bits in the prescribed order and use the counter to check extendibility. The other modules retain their chart, Euler-counting, and transfer-matrix algorithms.
 3. Check reused snapshot numbers across modules and boundary cases for locked bits. Validate witnesses against the original equation and locks. A failed query must not corrupt any module state.
 
-### Verification
-
-[Archived submission](reference/quad.py). From this problem's directory, run `python 答案/评测/grade.py` to run 6 public tests. The original private suite is unavailable.
+[完整解答 / Solution](quad.py)
