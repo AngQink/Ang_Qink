@@ -9,6 +9,65 @@
 
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 
+## 公开小题 / Public subproblems
+
+这道题有 9 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 9 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 构建空账本 / Build an empty ledger
+
+运行 build，令 01_empty/input.ndjson 生成与 expected.algr 字节相同的文件。
+
+Build 01_empty/input.ndjson and match expected.algr byte for byte.
+
+### 2. 构建 Unicode 账本 / Build a Unicode ledger
+
+将 03_unicode 的 NDJSON 编码为与 expected.algr 字节相同的账本。
+
+Build 03_unicode and match expected.algr byte for byte.
+
+### 3. 扫描 Unicode 记录 / Scan Unicode records
+
+运行 scan，输出必须与 03_unicode/expected_scan.txt 字节相同。
+
+Run scan and match 03_unicode/expected_scan.txt byte for byte.
+
+### 4. 验证完整账本 / Verify a complete ledger
+
+对 03_unicode/expected.algr 执行 verify，输出以 OK 和空格开头且退出码 0。
+
+Verify 03_unicode/expected.algr, emitting OK plus a space and exiting zero.
+
+### 5. 检测头部错误魔数 / Detect invalid magic
+
+验证 100 个零字节，输出 ERR BAD_MAGIC 0 加换行，进程退出码为 1。
+
+Verify 100 zero bytes. Emit ERR BAD_MAGIC 0 and a newline, then exit one.
+
+### 6. 查询不存在的键 / Look up a missing key
+
+在 03_unicode 账本中查询 __missing_key__，输出 null 加换行。
+
+Query __missing_key__ in 03_unicode, emitting null and a newline.
+
+### 7. 账本统计输出 / Report ledger statistics
+
+对 Unicode 样例执行 info，只返回 records、blocks、bytes 三个字段，bytes 等于文件大小。
+
+Run info on 03_unicode. Return only records, blocks and bytes, with bytes equal to the file length.
+
+### 8. 恢复损坏账本 / Recover a torn ledger
+
+恢复 06_torn/torn.algr，产物须逐字节匹配样例，并输出指定的恢复记录数。
+
+Recover 06_torn/torn.algr and match the expected bytes and recovered count.
+
+### 9. 命令缺失时的退出行为 / Handle a missing command
+
+不带参数运行 ledger.py，输出 ERR USAGE 加换行，退出码 3。
+
+Run ledger.py without arguments. Emit ERR USAGE and a newline, then exit three.
 
 [中文](#中文) · [English](#english)
 
