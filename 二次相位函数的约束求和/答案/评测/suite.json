@@ -1,5 +1,0 @@
-{
-  "entrypoint": "phase.py",
-  "public_runner": "unittest",
-  "public_cases": 13
-}
