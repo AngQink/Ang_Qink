@@ -10,10 +10,6 @@
 2. 文法子系统维护区间超图。先传播最小代价，再分别统计所有最优推导与其中的最少节点推导。规范见证使用子树大小和规则顺序。环形词子系统用带权转移矩阵、反射轴折叠和因子反演得到各类轨道。
 3. 对照测试时交错初始化两套协议，再用相同快照编号分别保存和恢复。组合用例同时检查 `ink_minways` 的独立答案和环形词结果。
 
-### 验证
-
-[参赛提交](reference/duplex.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 8 项公开测试。 对方原私有判据未留存。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. The grammar module uses a span hypergraph. Propagate minimum cost first, then count all optimal derivations and the optimal derivations with the fewest nodes separately. Use subtree sizes and rule order for canonical witnesses. The circular-word module uses weighted transfer matrices, reflection folding, and divisor inversion.
 3. To test dispatch, interleave the two initializations and save and restore both with the same slot number. Combined cases check `ink_minways` independently of circular-word output.
 
-### Verification
-
-[Archived submission](reference/duplex.py). From this problem's directory, run `python 答案/评测/grade.py` to run 8 public tests. The original private suite is unavailable.
+[完整解答 / Solution](duplex.py)
