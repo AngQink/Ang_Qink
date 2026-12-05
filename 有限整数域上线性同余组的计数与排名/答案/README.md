@@ -10,10 +10,6 @@
 2. 可行时同一像中的所有原像纤维大小相同。用域大小乘积与像的阶计算纤维大小。固定前缀时将其贡献从右端扣除，并把下一变量的可行值写成等差剩余类。
 3. 排名将字典序更早的前缀块大小相加，反查依照这些块跳过整段可行后缀。不同模数、相关方程和域长 1 都由各素幂的成员测试和精确整数计数统一处理。
 
-### 验证
-
-[参考实现](reference/prism.py)。从本题目录运行 `python 答案/评测/grade.py` 执行 16 项公开测试。 同一命令接着运行 128 项原正式评测（Windows）。
-
 ## English
 
 ### Solution
@@ -22,6 +18,4 @@
 2. When feasible, all fibers over the image have the same size. Compute that size from the domain product and image order. Subtract the fixed prefix from the right-hand side and express feasible values of the next variable as a residue class.
 3. Ranking adds the sizes of lexicographically earlier prefix blocks. Unranking skips entire blocks of feasible suffixes. Different row moduli, dependent equations, and size-one domains are handled by prime-power membership tests and exact integer counts.
 
-### Verification
-
-[Reference implementation](reference/prism.py). From this problem's directory, run `python 答案/评测/grade.py` to run 16 public tests. The same command then runs 128 original contest cases on Windows.
+[完整解答 / Solution](prism.py)
