@@ -10,6 +10,95 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 14 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 14 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 复制后就地固定源槽 / Copy before pinning in place
+
+复制模 6 的自由一元关系，再在原槽中固定 x=5，查询原槽和副本。
+
+Copy a free one-dimensional relation modulo 6, pin x=5 in place, and query both slots.
+
+### 2. 仿射像中的非单位坐标 / Recognize an image with a non-unit coordinate
+
+在模 4 下将 x 映射为 (2x,x)，求像的大小，再判断 (0,2) 是否属于像。
+
+Map x to (2x,x) modulo 4. Count the image and test membership of (0,2).
+
+### 3. 检测空交集 / Detect an empty intersection
+
+模 12 下分别建立 2x=2 与 2x=0，求两关系的交。
+
+Intersect 2x=2 and 2x=0 modulo 12.
+
+### 4. 消去隐藏见证后只计可见点 / Count visible join points after projection
+
+模 6 下，把两份满足 2x−2y=0 的关系按第一份第二坐标和第二份第一坐标相等连接，只保留两端坐标。
+
+Join two copies of 2x−2y=0 modulo 6 on their middle coordinate and retain the two outer coordinates.
+
+### 5. 多对一映射只计一次 / Deduplicate a many-to-one image
+
+模 12 下对 6x=6 的全部解施加 y=6x。求结果的计数与最小点。
+
+Map all solutions of 6x=6 modulo 12 by y=6x, then query the count and minimum.
+
+### 6. 超大模数的精确解数 / Count solutions under a huge modulus
+
+在模 2¹⁰⁰ 下求 2⁷⁰x=2⁷⁵ 的解数和最小解。
+
+Solve 2⁷⁰x=2⁷⁵ modulo 2¹⁰⁰ and return the exact count and least solution.
+
+### 7. 按坐标字典序选最小解 / Minimize in coordinate lexicographic order
+
+求 2x+3y=1 模 6 的解数及字典序最小点。
+
+Count the solutions of 2x+3y=1 modulo 6 and find the lexicographically least point.
+
+### 8. 归一化负系数与负常数 / Normalize negative coefficients and offsets
+
+模 12 下求 −4x=−8 的统计量，再施加 x↦−x−1 并查询。
+
+Analyze −4x=−8 modulo 12, then apply x↦−x−1 and query again.
+
+### 9. 求解非单位系数的一元式 / Solve a non-unit coefficient equation
+
+在模 12 下求 6x=6 的精确解数和最小解。
+
+Return the exact number and least solution of 6x=6 modulo 12.
+
+### 10. 在线回复仿射命令 / Respond to affine commands online
+
+stdin 保持打开，依次发送 init、make 和 ask，每步在 5 秒内响应。例中 ask 对 2x+3y=1 模 6 查询。
+
+Keep stdin open and send init, make and ask one at a time. Each response must arrive within five seconds. The query uses 2x+3y=1 modulo 6.
+
+### 11. 按重复索引投影 / Project a duplicated coordinate
+
+在模 6 的二维自由关系上临时固定 x=5，按 [1,1] 取坐标，并查询原关系。
+
+Temporarily constrain x=5 in the free plane modulo 6, keep coordinates [1,1], then query the original slot.
+
+### 12. 同槽连接使用两份独立变量 / Use independent variables in a self-join
+
+模 6 下把一元自由关系与它自己连接，不施加等值条件并保留两边坐标。
+
+Join a free one-dimensional relation modulo 6 with itself, adding no ties and retaining both coordinates.
+
+### 13. 逐行重放仿射关系样例 / Replay the affine relation example
+
+执行 workspace/samples/demo.ndjson 中的槽位操作、投影和查询，逐行匹配预期结果。
+
+Run the slot operations, projections and queries in workspace/samples/demo.ndjson and match every expected reply.
+
+### 14. 区分空元组与空集 / Distinguish an empty tuple from an empty relation
+
+在模 8 下对零维关系查询一次，再加入常数矛盾 0=1 查询。
+
+Query a zero-dimensional relation modulo 8, then impose the contradiction 0=1 and query again.
 
 [中文](#中文) · [English](#english)
 
