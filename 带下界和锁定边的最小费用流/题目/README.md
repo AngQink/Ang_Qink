@@ -10,6 +10,329 @@
 判分输出「公有判据通过 N/M」。 / The grader reports the number of public checks passed.
 原计分判据需要 Windows，每通过一项计 1 分，输出「得分 A/B」。 / The original scoring judge requires Windows. Each passed scoring case is worth one point.
 
+## 公开小题 / Public subproblems
+
+这道题有 16 个公开小题。各小题分别运行，均使用题面下方的通用格式和约束。
+
+This problem has 16 public subproblems, each run independently under the common formats and constraints below.
+
+### 1. 零边网络 / Use the empty flow on a zero-edge network
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":1,"balance":[0],"edges":[]}
+{"op":"solve","pins":[],"inspect":[]}
+~~~
+
+</details>
+
+### 2. 拒绝总平衡非零 / Reject a nonzero total balance
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `possible` 等字段。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `possible` as applicable.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[1,1],"edges":[{"id":22,"u":0,"v":1,"lo":0,"hi":4,"cost":2},{"id":3,"u":0,"v":1,"lo":0,"hi":2,"cost":2}]}
+{"op":"solve","pins":[],"inspect":[3]}
+~~~
+
+</details>
+
+### 3. 处理负费用自环及锁定 / Handle negative loops and pins
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":1,"balance":[0],"edges":[{"id":0,"u":0,"v":0,"lo":1,"hi":3,"cost":-5},{"id":4294967295,"u":0,"v":0,"lo":1,"hi":4,"cost":0},{"id":18,"u":0,"v":0,"lo":1,"hi":2,"cost":1}]}
+{"op":"solve","pins":[],"inspect":[0,4294967295,18]}
+{"op":"solve","pins":[[4294967295,3]],"inspect":[4294967295]}
+~~~
+
+</details>
+
+### 4. 平衡为零也可能送不出流 / Reject an insufficient routing capacity
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `possible` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `possible` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[2,-2],"edges":[{"id":3,"u":1,"v":0,"lo":0,"hi":3,"cost":0}]}
+{"op":"solve","pins":[],"inspect":[]}
+~~~
+
+</details>
+
+### 5. 利用负费循环降低费用 / Use a negative-cost circulation
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[0,0],"edges":[{"id":19,"u":0,"v":1,"lo":0,"hi":3,"cost":-5},{"id":21,"u":1,"v":0,"lo":0,"hi":2,"cost":2}]}
+{"op":"solve","pins":[],"inspect":[19,21]}
+{"op":"solve","pins":[[19,1]],"inspect":[21]}
+~~~
+
+</details>
+
+### 6. 先扣除边的下界 / Subtract lower bounds before solving
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[1,-1],"edges":[{"id":2,"u":0,"v":1,"lo":2,"hi":4,"cost":4},{"id":7,"u":1,"v":0,"lo":0,"hi":3,"cost":-2}]}
+{"op":"solve","pins":[],"inspect":[7,2]}
+~~~
+
+</details>
+
+### 7. 平行边用编号确定代表流 / Tie-break parallel flows by ID
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[3,-3],"edges":[{"id":22,"u":0,"v":1,"lo":0,"hi":4,"cost":2},{"id":3,"u":0,"v":1,"lo":0,"hi":2,"cost":2}]}
+{"op":"solve","pins":[],"inspect":[22,3,22]}
+{"op":"solve","pins":[[22,2]],"inspect":[3,22]}
+~~~
+
+</details>
+
+### 8. 菱形网络中的等费路径 / Use raw path costs in a diamond network
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":4,"balance":[4,0,0,-4],"edges":[{"id":16,"u":0,"v":1,"lo":0,"hi":4,"cost":3},{"id":1,"u":1,"v":3,"lo":0,"hi":4,"cost":7},{"id":9,"u":0,"v":2,"lo":0,"hi":4,"cost":-9},{"id":3,"u":2,"v":3,"lo":0,"hi":4,"cost":19}]}
+{"op":"solve","pins":[],"inspect":[1,3,9,16]}
+{"op":"solve","pins":[[16,2]],"inspect":[1,3]}
+~~~
+
+</details>
+
+### 9. 临时锁定改变最优费用 / Keep objective changes from pins temporary
+
+处理以下 5 条命令并按原顺序给出恰好 5 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 5 commands below and return exactly 5 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve` → `solve` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[2,-2],"edges":[{"id":1,"u":0,"v":1,"lo":0,"hi":3,"cost":-1},{"id":2,"u":0,"v":1,"lo":0,"hi":3,"cost":4}]}
+{"op":"solve","pins":[],"inspect":[1,2]}
+{"op":"solve","pins":[[1,0]],"inspect":[2,1]}
+{"op":"solve","pins":[[1,9]],"inspect":[1]}
+{"op":"solve","pins":[],"inspect":[2]}
+~~~
+
+</details>
+
+### 10. 空修改保留网络 / Keep the network through an empty patch
+
+处理以下 7 条命令并按原顺序给出恰好 7 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 7 commands below and return exactly 7 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve` → `patch` → `solve` → `save` → `load` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[1,-1],"edges":[{"id":22,"u":0,"v":1,"lo":0,"hi":4,"cost":2},{"id":3,"u":0,"v":1,"lo":0,"hi":2,"cost":2}]}
+{"op":"solve","pins":[],"inspect":[22]}
+{"op":"patch","edges":[],"balance":[]}
+{"op":"solve","pins":[],"inspect":[3]}
+{"op":"save","slot":30}
+{"op":"load","slot":30}
+{"op":"solve","pins":[],"inspect":[]}
+~~~
+
+</details>
+
+### 11. 上界限制负费循环 / Bound a negative cycle by capacity
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[0,0],"edges":[{"id":31,"u":0,"v":1,"lo":1,"hi":1,"cost":-3},{"id":32,"u":1,"v":0,"lo":0,"hi":4,"cost":1}]}
+{"op":"solve","pins":[],"inspect":[31,32]}
+~~~
+
+</details>
+
+### 12. 恢复完整网络快照 / Restore complete flow snapshots
+
+处理以下 14 条命令并按原顺序给出恰好 14 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 14 commands below and return exactly 14 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `save` → `solve` → `patch` → `save` → `solve` → `load` → `solve` → `patch` → `solve` → `load` → `solve` → `load` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[3,-3],"edges":[{"id":22,"u":0,"v":1,"lo":0,"hi":4,"cost":2},{"id":3,"u":0,"v":1,"lo":0,"hi":2,"cost":2}]}
+{"op":"save","slot":31}
+{"op":"solve","pins":[],"inspect":[22,3,22]}
+{"op":"patch","edges":[[22,0,4,-1]],"balance":[[0,1],[1,-1]]}
+{"op":"save","slot":0}
+{"op":"solve","pins":[],"inspect":[22,3]}
+{"op":"load","slot":31}
+{"op":"solve","pins":[],"inspect":[22,3]}
+{"op":"patch","edges":[[3,0,0,2]],"balance":[]}
+{"op":"solve","pins":[],"inspect":[3]}
+{"op":"load","slot":31}
+{"op":"solve","pins":[],"inspect":[3]}
+{"op":"load","slot":0}
+{"op":"solve","pins":[],"inspect":[22]}
+~~~
+
+</details>
+
+### 13. 锁定顺序不影响可行性 / Make the order of pins irrelevant
+
+处理以下 5 条命令并按原顺序给出恰好 5 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 5 commands below and return exactly 5 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve` → `solve` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":4,"balance":[4,0,0,-4],"edges":[{"id":16,"u":0,"v":1,"lo":0,"hi":4,"cost":3},{"id":1,"u":1,"v":3,"lo":0,"hi":4,"cost":7},{"id":9,"u":0,"v":2,"lo":0,"hi":4,"cost":-9},{"id":3,"u":2,"v":3,"lo":0,"hi":4,"cost":19}]}
+{"op":"solve","pins":[[9,1],[16,3]],"inspect":[9,16]}
+{"op":"solve","pins":[[16,3],[9,1]],"inspect":[16]}
+{"op":"solve","pins":[[9,2],[16,3]],"inspect":[1]}
+{"op":"solve","pins":[],"inspect":[3]}
+~~~
+
+</details>
+
+### 14. 修改后重新建有效网络 / Rebuild the active network after edits
+
+处理以下 4 条命令并按原顺序给出恰好 4 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 4 commands below and return exactly 4 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve` → `patch` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":4,"balance":[1,1,0,-2],"edges":[{"id":16,"u":0,"v":1,"lo":0,"hi":4,"cost":3},{"id":1,"u":1,"v":3,"lo":0,"hi":4,"cost":7},{"id":9,"u":0,"v":2,"lo":0,"hi":4,"cost":-9},{"id":3,"u":2,"v":3,"lo":0,"hi":4,"cost":19}]}
+{"op":"solve","pins":[],"inspect":[16,1]}
+{"op":"patch","edges":[],"balance":[[1,0],[3,-1]]}
+{"op":"solve","pins":[],"inspect":[1,16]}
+~~~
+
+</details>
+
+### 15. 保留超 64 位流量和费用 / Preserve wide flows and exact costs
+
+处理以下 2 条命令并按原顺序给出恰好 2 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。
+
+Process the 2 commands below and return exactly 2 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable.
+
+`init` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[18446744073709551614,-18446744073709551614],"edges":[{"id":2,"u":0,"v":1,"lo":9223372036854775806,"hi":9223372036854775807,"cost":9223372036854775807},{"id":10,"u":0,"v":1,"lo":9223372036854775806,"hi":9223372036854775807,"cost":9223372036854775806},{"id":4294967295,"u":0,"v":0,"lo":9223372036854775806,"hi":9223372036854775807,"cost":-9223372036854775807}]}
+{"op":"solve","pins":[],"inspect":[2,10,4294967295]}
+~~~
+
+</details>
+
+### 16. 每条边的区间独立求极值 / Optimize each inspected range independently
+
+处理以下 3 条命令并按原顺序给出恰好 3 条 JSON 响应。更新、快照和查询遵循本题协议。按各响应类型返回 `cost`, `flow`, `possible`, `ranges` 等字段。每条回复须在收到命令后 5 秒内输出并刷新。
+
+Process the 3 commands below and return exactly 3 JSON replies in order. Use the stated protocol for updates, snapshots, and queries, including `cost`, `flow`, `possible`, `ranges` as applicable. Flush each reply within five seconds of receiving its command.
+
+`init` → `solve` → `solve`
+
+<details>
+<summary>完整输入 / Full input</summary>
+
+~~~ndjson
+{"op":"init","vertices":2,"balance":[2,-2],"edges":[{"id":10,"u":0,"v":1,"lo":0,"hi":2,"cost":0},{"id":2,"u":0,"v":1,"lo":0,"hi":2,"cost":0},{"id":5,"u":0,"v":1,"lo":0,"hi":2,"cost":0}]}
+{"op":"solve","pins":[],"inspect":[2,5,10]}
+{"op":"solve","pins":[[5,2]],"inspect":[10,5,2]}
+~~~
+
+</details>
 
 [中文](#中文) · [English](#english)
 
